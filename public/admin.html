@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gérer mon portfolio</title>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/admin.css">
+<script src="/theme.js"></script><script src="/admin.js" defer></script>
+</head>
+<body>
+<main class="cadre admin">
+  <form id="connexion" hidden>
+    <h1>Gérer mon portfolio</h1>
+    <label for="mdp">Mot de passe</label>
+    <input id="mdp" type="password" autocomplete="current-password" required>
+    <button class="bouton">Se connecter</button>
+  </form>
+  <div id="espace" hidden>
+    <div class="barre"><h1>Gérer mon portfolio</h1><a class="lien" href="/">Voir le site</a><button id="sortir" class="bouton contour" type="button">Se déconnecter</button></div>
+    <div class="onglets" id="onglets"></div>
+    <section id="liste"></section>
+  </div>
+  <p id="etat" role="status"></p>
+</main>
+<dialog id="fiche"><form><h2></h2><div id="champs"></div><p class="alerte" role="alert"></p>
+  <div class="liens"><button class="bouton">Enregistrer</button><button class="bouton contour" type="button" id="annuler">Annuler</button></div></form></dialog>
+</body>
+</html>

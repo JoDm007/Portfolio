@@ -1,0 +1,31 @@
+.admin { padding-block: 2rem 5rem; }
+.admin h1 { font-size: 1.8rem; letter-spacing: -.02em; margin-right: auto; white-space: normal; }
+#connexion { max-width: 24rem; margin: 12vh auto 0; }
+#connexion h1 { margin-bottom: 1.5rem; }
+.barre, .onglets, .element { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.onglets { gap: .5rem; margin: 1.75rem 0; }
+.onglets button, .element button { padding: .5rem .85rem; border: 1px solid var(--trait); border-radius: 6px; background: none; color: inherit; font: 600 1rem var(--texte); cursor: pointer; }
+.onglets button:hover, .element button:hover:enabled { border-color: var(--bleu); color: var(--bleu); }
+.onglets [aria-pressed=true] { background: var(--bleu); border-color: var(--bleu); color: var(--sur-bleu); }
+.onglets [aria-pressed=true]:hover { color: var(--sur-bleu); }
+.element { padding: .9rem 0; border-top: 1px solid var(--trait); }
+.element img { width: 64px; height: 44px; object-fit: cover; border-radius: 4px; }
+.element strong { flex: 1 1 14rem; }
+.element button:disabled { opacity: .35; cursor: default; }
+.element .supprimer { color: var(--rouge); }
+#liste > .bouton { margin-bottom: 1.5rem; }
+#etat { position: fixed; inset: auto 0 0; padding: .9rem; background: var(--encre); color: var(--fond); text-align: center; font-weight: 600; }
+#etat:empty { display: none; }
+dialog { width: min(44rem, 100% - 1.5rem); max-height: 92vh; margin: auto; padding: 1.5rem; border: 1px solid var(--trait); border-radius: 10px; background: var(--fond); color: var(--encre); overflow: auto; }
+dialog::backdrop { background: rgb(9 12 26 / .7); }
+dialog h2 { font-size: 1.6rem; margin-bottom: 1.25rem; }
+dialog label { display: block; }
+dialog select { width: 100%; margin-bottom: 1.2rem; padding: .75rem .9rem; border: 1px solid var(--doux); border-radius: 6px; background: var(--champ); color: var(--encre); font: inherit; }
+dialog .case { display: flex; margin-bottom: 1.2rem; }
+dialog .case input { width: 1.1rem; margin: 0; }
+dialog details { margin-bottom: 1.2rem; border-block: 1px solid var(--trait); }
+.apercu { max-height: 180px; margin-bottom: .6rem; border-radius: 6px; }
+.fichier { margin-bottom: 1.2rem; }
+.fichier input { margin-bottom: .4rem; }
+.fichier button { border: 0; background: none; color: var(--rouge); font: 600 1rem var(--texte); text-decoration: underline; cursor: pointer; }
+.alerte { color: var(--rouge); font-weight: 600; margin-bottom: .75rem; }
