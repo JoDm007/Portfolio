@@ -29,7 +29,7 @@ async function charger() {
 /** Lance une modification, puis recharge la liste et oublie la copie hors ligne des pages. */
 async function modifier(action, message) {
   await action();
-  const cache = await caches.open('portfolio-5');
+  const cache = await caches.open('portfolio-6');
   await Promise.all(['/', '/en'].map((p) => cache.delete(p)));
   await charger();
   annoncer(message);

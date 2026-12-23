@@ -1,5 +1,5 @@
 // Accès hors ligne : on affiche tout de suite la copie locale, puis on la met à jour en arrière-plan.
-const CACHE = 'portfolio-5';
+const CACHE = 'portfolio-6';
 const BASE = ['/', '/en', '/site.css', '/site.js', '/theme.js', '/titres.woff2', '/textes.woff2', '/avatar.webp', '/favicon.svg'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting())));

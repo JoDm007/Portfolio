@@ -17,7 +17,10 @@ $('#contact form').onsubmit = (e) => {
   e.preventDefault();
   const { nom, objet, message } = Object.fromEntries(new FormData(e.target));
   const corps = `${message}\n\n${nom}`.replace(/\r?\n/g, '\r\n');
-  location.href = `mailto:${email}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+  const [sujet, texte] = [objet, corps].map(encodeURIComponent);
+  // mailto n'ouvre rien si le visiteur n'a pas de messagerie configurée : Gmail passe donc par son site.
+  if (e.submitter?.value === 'gmail') open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${sujet}&body=${texte}`, '_blank', 'noopener');
+  else location.href = `mailto:${email}?subject=${sujet}&body=${texte}`;
 };
 
 // ---------- Scanner simulé : un dessin, aucune donnée médicale

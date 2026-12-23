@@ -13,7 +13,7 @@ const UI = {
     travaux: 'Travaux pratiques', introTp: 'Les exercices et mini-projets de ma formation, ajoutés régulièrement.', ouvrir: 'Ouvrir le TP', aucun: 'Les premiers travaux arrivent bientôt.', filtrerTp: 'Filtrer les travaux pratiques', autresTp: 'Autres travaux', nombreTp: () => 'TP', semestres: choixDe('tp', 'semestre'),
     coupe: 'Coupe', segmentation: 'Afficher la segmentation', note: 'Illustration simulée du principe : ni scanner de patient, ni résultat du modèle.', scanner: 'Schéma animé d’une coupe de thorax avec une zone segmentée',
     parlons: 'Parlons de votre projet', copier: 'Copier l’adresse', copie: 'Adresse copiée.', echec: 'Copie impossible. Sélectionnez l’adresse ci-dessus.',
-    nom: 'Nom', objet: 'Objet', message: 'Message', preparer: 'Préparer l’email', aide: 'Votre messagerie s’ouvre avec le message prêt. Il ne reste qu’à l’envoyer.',
+    nom: 'Nom', objet: 'Objet', message: 'Message', gmail: 'Écrire avec Gmail', messagerie: 'Autre messagerie', aide: 'Le message s’ouvre déjà rempli : il ne reste qu’à l’envoyer. Si rien ne s’ouvre, copiez l’adresse email.',
     rubriques: choixDe('tp', 'rubrique'), autre: ['/en', 'en', 'EN', 'English version'],
   },
   en: {
@@ -25,7 +25,7 @@ const UI = {
     travaux: 'Labs and coursework', introTp: 'Exercises and mini-projects from my degree, added regularly.', ouvrir: 'Open the work', aucun: 'The first pieces are coming soon.', filtrerTp: 'Filter labs', autresTp: 'Other work', nombreTp: (n) => (n > 1 ? 'labs' : 'lab'), semestres: { S5: 'Semester 5', S4: 'Semester 4', S3: 'Semester 3' },
     coupe: 'Slice', segmentation: 'Show segmentation', note: 'Simulated illustration of how it works, not a patient scan or a model output.', scanner: 'Animated diagram of a chest slice with a segmented area',
     parlons: 'Tell me about your project', copier: 'Copy email address', copie: 'Address copied.', echec: 'Could not copy. Please select the address above.',
-    nom: 'Name', objet: 'Subject', message: 'Message', preparer: 'Prepare the email', aide: 'Your email app opens with the message ready. You only need to send it.',
+    nom: 'Name', objet: 'Subject', message: 'Message', gmail: 'Write with Gmail', messagerie: 'Other email app', aide: 'The message opens already filled in: you only need to send it. If nothing opens, copy the email address.',
     rubriques: { ia: 'AI', developpement: 'Development', autres: 'Other' }, autre: ['/', 'fr', 'FR', 'Version française'],
   },
 };
@@ -158,7 +158,7 @@ ${c.distinction.length > 0 && h`<section class="distinctions" aria-label="${ui.d
   <form><label for="nom">${ui.nom}</label><input id="nom" name="nom" autocomplete="name" required>
     <label for="objet">${ui.objet}</label><input id="objet" name="objet" required>
     <label for="message">${ui.message}</label><textarea id="message" name="message" rows="5" required></textarea>
-    <button class="bouton">${ui.preparer}</button><p class="etat">${ui.aide}</p></form>
+    <div class="envoi"><button class="bouton" value="gmail">${ui.gmail}</button><button class="bouton contour" value="messagerie">${ui.messagerie}</button></div><p class="etat">${ui.aide}</p></form>
 </div></section>
 </main>
 <footer class="cadre"><p>© ${new Date().getFullYear()} ${p.nom}</p></footer>

@@ -156,7 +156,7 @@ button.lien { border: 0; background: none; font: 650 1.0625rem var(--texte); tex
 form { display: grid; align-content: start; }
 form label { margin-bottom: .35rem; font-weight: 650; }
 form input, textarea { width: 100%; margin-bottom: 1.2rem; padding: .75rem .9rem; border: 1px solid var(--doux); border-radius: 6px; background: var(--champ); color: var(--encre); font: inherit; resize: vertical; }
-form .bouton { justify-self: start; }
+.envoi { display: flex; flex-wrap: wrap; gap: .75rem; }
 .etat { min-height: 1.6em; margin-top: .75rem; color: var(--doux); font-size: 1rem; }
 footer { padding-block: 1.75rem; color: var(--doux); }
 
