@@ -12,6 +12,7 @@ export const TYPES = {
     ['langues', 'Langues parlées', 'texte', { bi: true }],
     ['contact', 'Texte de la section contact', 'long', { bi: true }],
     ['email', 'Email', 'texte', { requis: true }],
+    ['telephone', 'Téléphone (visible par tous, vide = masqué)', 'tel'],
     ['linkedin', 'LinkedIn', 'lien'],
     ['github', 'GitHub', 'lien'],
   ] },
@@ -24,6 +25,7 @@ export const TYPES = {
     ['resume', 'Résumé', 'long', { bi: true }],
     ['image', 'Image du projet', 'image'],
     ['demo', 'Lien de la vidéo (Google Drive)', 'lien'],
+    ['essai', 'Lien pour essayer en ligne', 'lien'],
     ['code', 'Lien du code (GitHub)', 'lien'],
     ['outils', 'Outils, séparés par des virgules', 'texte'],
     ['etapes', 'Étapes, une par ligne', 'long', { bi: true }],
@@ -77,6 +79,7 @@ export function valider(type, recu) {
     const refuser = (raison) => { throw new Error(`${libelle} : ${raison}`); };
     if (requis && !valeur) refuser('ce champ est obligatoire.');
     if (valeur && genre === 'lien' && !(URL.canParse(valeur) && valeur.startsWith('https://'))) refuser('le lien doit commencer par https://');
+    if (valeur && genre === 'tel' && !/^\+?[\d\s().-]{6,24}$/.test(valeur)) refuser('numéro invalide. Exemple : +228 90 00 00 00');
     if (valeur && genre === 'date' && !(/^\d{4}-\d\d-\d\d$/.test(valeur) && !isNaN(Date.parse(valeur)))) refuser('date invalide.');
     if (valeur && genre === 'choix' && !Object.hasOwn(choix, valeur)) refuser('choix inconnu.');
     if (valeur && (genre === 'image' || genre === 'pdf') && !/^\/[\w.-]+(\/[\w.-]+)?$/.test(valeur)) refuser('fichier invalide.');

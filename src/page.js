@@ -8,7 +8,7 @@ const UI = {
     contenu: 'Aller au contenu', projets: 'Projets', competences: 'Compétences', parcours: 'Parcours', tp: 'TP', contact: 'Contact',
     theme: 'Changer de thème', voirProjets: 'Voir mes projets', cv: 'Télécharger mon CV', portrait: 'Portrait de', distinctions: 'Distinctions',
     etudes: 'Études de cas', phares: 'Projets phares', filtrer: 'Filtrer les projets', tous: 'Tous', categories: choixDe('projet', 'categorie'),
-    etude: 'Voir l’étude de cas', voirDetails: 'Voir le projet', contexte: 'Contexte', defi: 'Défi', solution: 'Solution', resultat: 'Résultat', demo: 'Voir la vidéo', code: 'Code sur GitHub',
+    etude: 'Voir l’étude de cas', voirDetails: 'Voir le projet', contexte: 'Contexte', defi: 'Défi', solution: 'Solution', resultat: 'Résultat', demo: 'Voir la vidéo', essai: 'Essayer en ligne', code: 'Code sur GitHub',
     fermer: 'Fermer', langues: 'Langues :', certificats: 'Certificats', voirCertificat: 'Voir le certificat',
     travaux: 'Travaux pratiques', introTp: 'Les exercices et mini-projets de ma formation, ajoutés régulièrement.', ouvrir: 'Ouvrir le TP', aucun: 'Les premiers travaux arrivent bientôt.', filtrerTp: 'Filtrer les travaux pratiques', autresTp: 'Autres travaux', nombreTp: () => 'TP', semestres: choixDe('tp', 'semestre'),
     coupe: 'Coupe', segmentation: 'Afficher la segmentation', note: 'Illustration simulée du principe : ni scanner de patient, ni résultat du modèle.', scanner: 'Schéma animé d’une coupe de thorax avec une zone segmentée',
@@ -20,7 +20,7 @@ const UI = {
     contenu: 'Skip to content', projets: 'Projects', competences: 'Skills', parcours: 'Background', tp: 'Labs', contact: 'Contact',
     theme: 'Switch theme', voirProjets: 'See my projects', cv: 'Download my CV (French)', portrait: 'Portrait of', distinctions: 'Awards',
     etudes: 'Case studies', phares: 'Featured projects', filtrer: 'Filter projects', tous: 'All', categories: { ia: 'AI & Data', cyber: 'Cybersecurity', web: 'Full-Stack' },
-    etude: 'View case study', voirDetails: 'View project', contexte: 'Context', defi: 'Challenge', solution: 'Solution', resultat: 'Result', demo: 'Watch the video', code: 'Code on GitHub',
+    etude: 'View case study', voirDetails: 'View project', contexte: 'Context', defi: 'Challenge', solution: 'Solution', resultat: 'Result', demo: 'Watch the video', essai: 'Try it online', code: 'Code on GitHub',
     fermer: 'Close', langues: 'Languages:', certificats: 'Certificates', voirCertificat: 'View certificate',
     travaux: 'Labs and coursework', introTp: 'Exercises and mini-projects from my degree, added regularly.', ouvrir: 'Open the work', aucun: 'The first pieces are coming soon.', filtrerTp: 'Filter labs', autresTp: 'Other work', nombreTp: (n) => (n > 1 ? 'labs' : 'lab'), semestres: { S5: 'Semester 5', S4: 'Semester 4', S3: 'Semester 3' },
     coupe: 'Slice', segmentation: 'Show segmentation', note: 'Simulated illustration of how it works, not a patient scan or a model output.', scanner: 'Animated diagram of a chest slice with a segmented area',
@@ -64,11 +64,11 @@ export function page(c, langue, origine) {
       <button class="visuel" ${ouvrir(x)} aria-label="${voir} : ${x.titre}">${vignette(x)}${t(x.badge) && h`<b>${t(x.badge)}</b>`}</button>
       <div class="texte"><p class="domaine"><span>${t(x.type)}</span><span>${x.annee}</span></p>
         <h3>${x.titre}</h3><p class="doux">${t(x.resume)}</p>${etiquettes}
-        <p class="liens"><button class="lien" ${ouvrir(x)} aria-label="${voir} : ${x.titre}">${voir} →</button>${lien(x.demo, ui.demo, x.titre)}</p></div>
+        <p class="liens"><button class="lien" ${ouvrir(x)} aria-label="${voir} : ${x.titre}">${voir} →</button>${lien(x.essai, ui.essai, x.titre)}${lien(x.demo, ui.demo, x.titre)}</p></div>
       ${fiche(x, h`${x.scanner ? scanner(ui) : grande(x)}<div class="pile"><p class="type">${t(x.badge)}</p><h3>${x.titre}</h3><p>${t(x.resume)}</p>
         ${lignes(x.etapes).length > 0 && h`<ol class="etapes">${lignes(x.etapes).map((e) => h`<li>${e}</li>`)}</ol>`}
         ${parties.length > 0 && h`<dl>${parties.map((k) => h`<dt>${ui[k]}</dt><dd>${t(x[k])}</dd>`)}</dl>`}${etiquettes}
-        <p class="liens">${lien(x.demo, ui.demo, x.titre, 'bouton')}${lien(x.code, ui.code, x.titre)}</p></div>`)}
+        <p class="liens">${lien(x.essai, ui.essai, x.titre, 'bouton')}${lien(x.demo, ui.demo, x.titre, 'bouton')}${lien(x.code, ui.code, x.titre)}</p></div>`)}
     </article>`;
   };
   const filtres = (nom, legende, choix) => h`<fieldset class="filtres"><legend class="masque">${legende}</legend>${[['tous', ui.tous], ...choix].map(([cle, texte], i) => h`<label><input type="radio" name="${nom}" value="${cle}" autocomplete="off"${i === 0 && h` checked`}>${texte}</label>`)}</fieldset>`;
@@ -151,7 +151,7 @@ ${c.distinction.length > 0 && h`<section class="distinctions" aria-label="${ui.d
 
 <section id="contact" class="bande" data-email="${p.email}"><div class="cadre bloc deux">
   <div><img class="avatar" src="/avatar.webp" alt="" width="120" height="120" loading="lazy">
-    <h2>${ui.parlons}</h2><p class="doux">${t(p.contact)}</p><p class="email"><a href="mailto:${p.email}">${p.email}</a></p>
+    <h2>${ui.parlons}</h2><p class="doux">${t(p.contact)}</p><p class="email"><a href="mailto:${p.email}">${p.email}</a>${p.telephone && h`<br><a href="tel:${p.telephone.replace(/[^+\d]/g, '')}">${p.telephone}</a>`}</p>
     <button class="bouton contour" type="button" id="copier">${ui.copier}</button>
     <p class="etat" role="status" data-ok="${ui.copie}" data-echec="${ui.echec}"></p>
     <p class="liens">${p.linkedin && h`<a class="lien" href="${p.linkedin}">LinkedIn</a>`}${p.github && h`<a class="lien" href="${p.github}">GitHub</a>`}</p></div>

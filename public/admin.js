@@ -81,7 +81,7 @@ function ouvrir(x) {
       const id = `c-${nom}${langue}`;
       const e = genre === 'long' ? creer('textarea', { rows: 3 })
         : genre === 'choix' ? creer('select', {}, ...(requis ? [] : [new Option('Aucun', '')]), ...Object.entries(choix).map(([v, n]) => new Option(n, v)))
-        : creer('input', { type: { lien: 'url', date: 'date', case: 'checkbox' }[genre] ?? 'text' });
+        : creer('input', { type: { lien: 'url', tel: 'tel', date: 'date', case: 'checkbox' }[genre] ?? 'text' });
       Object.assign(e, { id, required: !!requis && !langue });
       if (genre === 'lien') e.placeholder = 'https://';
       if (genre === 'case') { e.checked = !!valeur; return [e, creer('label', { className: 'case' }, e, libelle)]; }

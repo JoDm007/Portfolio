@@ -20,17 +20,11 @@ Le site s'ouvre sur http://localhost:8787 et l'admin sur http://localhost:8787/a
 
 ## Mettre en ligne
 
-La première fois, avec un compte Cloudflare gratuit :
+La première fois, suivre `docs/plan_deploie.md` (guide gardé en local, hors de Git) : ne pas lancer `npm run deploy` directement, le contenu modifié en local ne serait pas envoyé.
 
-```
-npx wrangler login
-npm run deploy
-npx wrangler secret put ADMIN_PASSWORD
-```
+Ensuite, `npm run deploy` suffit, et seulement quand le code change.
 
-La dernière commande demande le mot de passe de l'admin en ligne (12 caractères minimum). Ensuite, `npm run deploy` suffit, et seulement quand le code change.
-
-Sauvegarder la base en ligne : `npx wrangler d1 export DB --remote --output sauvegarde.sql`
+Sauvegarder la base en ligne, hors du projet : `npx wrangler d1 export DB --remote --output "$HOME\Documents\sauvegarde-portfolio.sql"`
 
 ## Fichiers
 
@@ -43,3 +37,4 @@ Sauvegarder la base en ligne : `npx wrangler d1 export DB --remote --output sauv
 | `public/admin.*` | Espace admin |
 | `public/sw.js` | Accès hors ligne |
 | `migrations/` | Structure de la base et contenu de départ |
+| `scripts/preparer-base.mjs` | Prépare la base locale pour le premier envoi en ligne |
